@@ -56,6 +56,12 @@ Presets: `evo8`, `evo4`, `ugm192`, `single-pair`, `auto`. A local
 `~/.config/mosquitomixbay/cards/<id>/user/layout.json` can override any `ui`
 key (objects merge, arrays replace) without touching the profile.
 
+Clip indication is automatic: any card drawn with the shared `controlsGrid`,
+`controlsSingle`, `mixerGrid` or `levelsColumns` blocks shows a red cell on the
+last volume/meter segment for 2 seconds after a channel reaches full scale.
+There is no new schema field — the indicator is derived from the meter data the
+card already declares.
+
 ## Integrations
 
 `spec.setup` selects, by name, the tooling a card needs:
