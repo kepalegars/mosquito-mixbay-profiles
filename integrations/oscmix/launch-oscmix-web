@@ -36,13 +36,18 @@ if [[ ! -f $PROFILE/Default/Preferences ]]; then
 JSON
 fi
 
-# Web apps need a Chromium-based browser; Omarchy's own launcher picks the
-# same family, but the dedicated profile has to be passed here.
-browser=""
-for b in chromium chromium-browser google-chrome-stable brave brave-browser microsoft-edge; do
-  if command -v "$b" >/dev/null 2>&1; then browser="$b"; break; fi
-done
-[[ -n $browser ]] \
-  || { warn "no Chromium-based browser found — install chromium (omarchy install browser chromium)"; exit 1; }
+# The browser comes from mosquitOmarchy's shared resolver (Extras → Web app
+# browser, else Omarchy's rule: Chromium-based default, else Chrome), with
+# Chrome as the fallback if that manager is not installed. The profile is a
+# plain Chromium profile, so every Chromium browser reuses it in place (MIDI
+# sysex stays allowed).
+BROWSER_HELPER="$(dirname "$(readlink -f "$0")")/mosquitomarchy-webapp-browser"
+[[ -x $BROWSER_HELPER ]] || BROWSER_HELPER="$(command -v mosquitomarchy-webapp-browser || true)"
+BROWSER_BIN="$("$BROWSER_HELPER" 2>/dev/null || true)"
+if [[ ! -x $BROWSER_BIN ]]; then
+  BROWSER_BIN="$(command -v google-chrome-stable 2>/dev/null || true)"
+fi
+[[ -x $BROWSER_BIN ]] \
+  || { warn "no Chromium-based browser found — cannot open the mixer"; exit 1; }
 
-exec "$browser" --app="$URL" --user-data-dir="$PROFILE" --no-first-run --no-default-browser-check "$@"
+exec "$BROWSER_BIN" --app="$URL" --user-data-dir="$PROFILE" --no-first-run --no-default-browser-check "$@"

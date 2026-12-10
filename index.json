@@ -166,12 +166,12 @@
       }
     },
     "oscmix": {
-      "version": "3",
+      "version": "5",
       "path": "integrations/oscmix",
       "files": {
         "launch-oscmix-gtk": "156b9d275bed5e46db0804694c6588d7ad4871ec1a7588c7cd9c72a81b0831cb",
         "launch-oscmix-qt": "0c1fc6b82519bc0600f611af3b98365c372569a781a80f7a2ead2fbb761aca97",
-        "launch-oscmix-web": "8aedea335ce1111f3b4a1c89ae934997955768afe6b00630aef3cb0767da52a0",
+        "launch-oscmix-web": "9f40351119e2e4878c1542ad6c637436708a3f76aacb936a2b6f45409effe860",
         "setup-oscmix.sh": "04f4c0735041fff5a53f60d47af7932ec56cc96162f0e3b8625f8f825e7b69d3"
       }
     }
